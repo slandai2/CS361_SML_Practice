@@ -1,4 +1,4 @@
-﻿(*(* Defining Functions *)
+﻿(* Defining Functions *)
   (* Double Function - multiplies the input (int) by 2 *)
   fun double(x:int) = x*2;
 
@@ -137,9 +137,10 @@
   apply(double, [1,2,3]);*)
 
 (* Curried Fuctions *)
-  (* Exponent Function - calculates x(int) to the power of y (int)
+  (* Exponent Function - calculates x(int) to the power of y (int)*)
   fun exp(x,0) = 1
     | exp(x,y) = x * exp(x, y - 1);
+    
   (* Tests *) 
   exp(3, 4);
   exp(3, 2);
@@ -152,7 +153,7 @@
   (* Tests *)
   exp_curried 3 4;
   exp_curried 3 2;
-  exp_curried 3 0;*)
+  exp_curried 3 0;
 
 (* Datatypes *)
   (* Datatype Nat *)
@@ -222,6 +223,7 @@
   fun inorder(btempty) = []
     | inorder(bt(root:'a, left, right)) = 
       inorder(left) @ (root:: inorder(right));
+      
   (* Tests *)
   inorder(t1);
   inorder(t2);
@@ -267,8 +269,10 @@
   right_subtree t4;
 
   (* Label Function - returns the root for the given BinaryTree*)
+  
     (* Exception created for inputs with a nil root (i.e. empty trees) *)
     exception label_has_nil_argument;
+    
   fun label btempty = raise label_has_nil_argument
     | label(bt(value,_,_)) = value;
 
